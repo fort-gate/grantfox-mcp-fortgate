@@ -1,0 +1,77 @@
+name: "🎨 Frontend / DX task"
+description: "Developer experience: README, quickstart, examples, CLI help, error messages, docs."
+title: "[Frontend] <título corto y accionable>"
+labels: ["track: frontend", "needs-scoping"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por contribuir al **Fortgate MCP** vía GrantFox. Esta pista cubre la
+        experiencia del desarrollador que integra: docs, ejemplos, mensajes y CLI.
+        No toca la lógica del API. Completá todos los campos para que la issue quede
+        `ready` y pueda tomarse.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Objetivo
+      description: "¿Qué mejora de DX se busca y por qué? Idealmente atada al principio de <5 minutos."
+      placeholder: "Agregar un ejemplo de configuración para Cursor en examples/, para que un usuario de Cursor integre sin adivinar."
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance / archivos a tocar
+      description: "Qué se incluye y qué NO. Listá rutas concretas (README.md, examples/cursor.md, etc.)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      description: "Verificables. Cómo sabemos que está terminado."
+      value: |
+        - [ ]
+        - [ ]
+        - [ ] La documentación nueva se probó copy-paste en un setup limpio
+    validations:
+      required: true
+
+  - type: textarea
+    id: how-to-test
+    attributes:
+      label: Cómo probarlo
+      description: "Pasos para validar el resultado (ej. seguir el quickstart desde cero)."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Dificultad estimada
+      options:
+        - "good first issue (1-2 h)"
+        - "intermediate (medio día)"
+        - "advanced (1+ día)"
+    validations:
+      required: true
+
+  - type: input
+    id: bounty
+    attributes:
+      label: Bounty (opcional)
+      description: "Monto/recompensa GrantFox si aplica."
+      placeholder: "ej. 50 XLM"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist previo
+      options:
+        - label: "Revisé que no exista una issue duplicada"
+          required: true
+        - label: "Entiendo que esta pista NO modifica src/tools ni src/client"
+          required: true

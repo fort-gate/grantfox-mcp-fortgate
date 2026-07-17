@@ -1,0 +1,97 @@
+name: "⚙️ Fullstack task"
+description: "Core del MCP: tools nuevas, cliente Fortgate, auth, tipos, manejo de errores."
+title: "[Fullstack] <título corto y accionable>"
+labels: ["track: fullstack", "needs-scoping"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por contribuir al **Fortgate MCP** vía GrantFox. Esta pista es el corazón
+        del server: implementar herramientas MCP, el wrapper del API de Fortgate, auth y
+        tipos. Regla de oro: **una herramienta por archivo** en `src/tools/`.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Objetivo
+      description: "Qué capacidad se agrega o corrige y para qué la usa el agente que integra."
+      placeholder: "Agregar el tool verify_credential que valida una verifiable credential de Fortgate y devuelve su estado."
+    validations:
+      required: true
+
+  - type: textarea
+    id: api
+    attributes:
+      label: API / contrato
+      description: "Endpoint(s) de Fortgate involucrados, inputs, outputs y errores esperados."
+      value: |
+        **Endpoint Fortgate:**
+        **Input (schema Zod):**
+        **Output:**
+        **Errores a manejar:**
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance / archivos a tocar
+      description: "Rutas concretas. Ej: src/tools/verify-credential.ts (nuevo), src/server.ts (registro), test/verify-credential.test.ts."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      value: |
+        - [ ] Tool implementada con validación de input (Zod)
+        - [ ] Registrada en src/server.ts
+        - [ ] Manejo de errores del API con mensajes legibles
+        - [ ] Test unitario que cubre happy path + al menos un error
+        - [ ] `npm run lint`, `typecheck` y `test` en verde
+    validations:
+      required: true
+
+  - type: textarea
+    id: how-to-test
+    attributes:
+      label: Cómo probarlo
+      description: "Comando(s) o pasos. Ej: npm test -- verify-credential, o llamada real contra sandbox."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Dificultad estimada
+      options:
+        - "good first issue (1-2 h)"
+        - "intermediate (medio día)"
+        - "advanced (1+ día)"
+    validations:
+      required: true
+
+  - type: input
+    id: bounty
+    attributes:
+      label: Bounty (opcional)
+      placeholder: "ej. 150 XLM"
+
+  - type: textarea
+    id: depends
+    attributes:
+      label: Dependencias
+      description: "¿Depende de otra issue o del scaffold base? Referenciá con #número."
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist previo
+      options:
+        - label: "Revisé que no exista una issue duplicada"
+          required: true
+        - label: "Voy a seguir el patrón 'una herramienta por archivo'"
+          required: true
+        - label: "No voy a commitear secrets/API keys"
+          required: true

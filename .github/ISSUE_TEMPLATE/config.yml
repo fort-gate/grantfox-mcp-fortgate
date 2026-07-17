@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Preguntas y discusión
+    url: https://github.com/fortgate/grantfox-mcp/discussions
+    about: "Para dudas, ideas o proponer una tarea antes de abrir una issue formal."
+  - name: 📖 Guía de contribución
+    url: https://github.com/fortgate/grantfox-mcp/blob/main/CONTRIBUTING.md
+    about: "Cómo tomar una issue, el gitflow y cómo se paga vía GrantFox."
+  - name: 🦊 GrantFox
+    url: https://grantfox.xyz/
+    about: "Descubrí bounties y recompensas en Stellar para este repo."

@@ -1,0 +1,87 @@
+name: "🧪 QA task"
+description: "Calidad: tests unitarios y de integración, mocks, fixtures, cobertura, smoke test del <5 min."
+title: "[QA] <título corto y accionable>"
+labels: ["track: qa", "needs-scoping"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por contribuir al **Fortgate MCP** vía GrantFox. Esta pista asegura calidad:
+        tests, mocks, fixtures, cobertura y validación del pipeline. Un buen entregable de QA
+        es un test que hoy no existe: **falla antes del fix y pasa después.**
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Objetivo
+      description: "Qué se quiere cubrir/validar y qué riesgo mitiga."
+      placeholder: "Cubrir el cliente Fortgate con mocks para probar reintentos ante 429 sin pegarle al API real."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: test-type
+    attributes:
+      label: Tipo de prueba
+      options:
+        - "Unit (con mocks)"
+        - "Integración (contra sandbox)"
+        - "Smoke test del quickstart (<5 min)"
+        - "Validación de CI/pipeline"
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Alcance / archivos a tocar
+      description: "Rutas concretas. Ej: test/fortgate-client.test.ts, test/fixtures/kyc-response.json."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      value: |
+        - [ ] Test agregado y determinista (sin flakiness)
+        - [ ] Cubre happy path + casos de error relevantes
+        - [ ] No depende de secrets para correr en PRs de forks (usa mocks)
+        - [ ] Cobertura no baja respecto a main
+    validations:
+      required: true
+
+  - type: textarea
+    id: how-to-test
+    attributes:
+      label: Cómo reproducir / correr
+      description: "Comando exacto. Ej: npm test -- fortgate-client."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Dificultad estimada
+      options:
+        - "good first issue (1-2 h)"
+        - "intermediate (medio día)"
+        - "advanced (1+ día)"
+    validations:
+      required: true
+
+  - type: input
+    id: bounty
+    attributes:
+      label: Bounty (opcional)
+      placeholder: "ej. 80 XLM"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist previo
+      options:
+        - label: "Revisé que no exista una issue duplicada"
+          required: true
+        - label: "El test no requiere secrets para correr con mocks"
+          required: true
